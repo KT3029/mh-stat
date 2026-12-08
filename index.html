@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Matthew's personalized STAT 311 learning journey.">
+
+    <title>M.H. STAT | Learning Journey</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="assets/delta.svg">
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <img class="brand-logo"
+                     src="assets/delta.svg"
+                     alt=""
+                     width="42"
+                     height="42">
+
+                <div>
+                    <h1>M.H. STAT</h1>
+                    <p>Matthew's Learning Journey</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Workspace</h2>
+
+                <button class="nav-item active"
+                        id="dashboard-button">
+                    Overview
+                </button>
+
+                <button class="nav-item"
+                        id="exam-button"
+                        disabled>
+                    Exam Preparation · Coming soon
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Learning Units</h2>
+
+                <nav id="chapter-navigation"
+                     aria-label="Learning units">
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Overall Mastery</p>
+
+                <div class="progress-bar">
+                    <div id="overall-progress"></div>
+                </div>
+
+                <span id="overall-progress-text">
+                    0% mastered
+                </span>
+            </div>
+
+        </aside>
+
+        <main class="workspace">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">
+                        UNIVERSITY OF WASHINGTON · STAT 311
+                    </p>
+
+                    <h2 id="page-title">
+                        Learning Journey
+                    </h2>
+                </div>
+
+                <div class="progress-summary">
+                    <span id="mastered-count">0</span>
+                    topics mastered
+                </div>
+            </header>
+
+            <section id="learning-canvas"
+                     class="learning-canvas">
+                <p>Loading learning units...</p>
+            </section>
+
+        </main>
+
+    </div>
+
+    <dialog id="lesson-dialog"
+            class="lesson-dialog"
+            aria-labelledby="lesson-title">
+
+        <div class="lesson-header">
+
+            <span id="lesson-number"></span>
+
+            <button id="close-lesson"
+                    aria-label="Close lesson">
+                ×
+            </button>
+
+        </div>
+
+        <div id="lesson-content"></div>
+
+        <section id="quiz-container"
+                 aria-label="Lesson mastery quiz">
+        </section>
+
+    </dialog>
+
+     
+    <!-- Unit Cheat Sheet -->
+    <dialog id="cheat-sheet-dialog"
+            class="lesson-dialog cheat-sheet-dialog"
+            aria-labelledby="cheat-sheet-title">
+
+        <div class="lesson-header">
+
+            <span>PERSONAL STUDY NOTES</span>
+
+            <button id="close-cheat-sheet"
+                    class="dialog-close"
+                    aria-label="Close cheat sheet">
+                ×
+            </button>
+
+        </div>
+
+        <h2 id="cheat-sheet-title">
+            Unit Cheat Sheet
+        </h2>
+
+        <p id="cheat-sheet-summary"></p>
+
+        <div id="cheat-sheet-content"></div>
+
+        <button id="print-cheat-sheet"
+                class="primary-button">
+            Print / Save as PDF
+        </button>
+
+    </dialog>
+
+</body>
+</html>
