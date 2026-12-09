@@ -1,4 +1,5 @@
 import { loadCurriculum } from "./curriculum.js";
+import { createStudyNotebook } from "./notebook.js";
 
 console.log("M.H. STAT: App.js loaded successfully");
 
@@ -8,6 +9,8 @@ const $ = id => document.getElementById(id);
 
 let curriculum = [];
 let progress = {};
+
+let studyNotebook = null;
 
 let activeChapter = null;
 let activeTopic = null;
@@ -149,6 +152,8 @@ function renderNavigation() {
 
 function showChapter(id = null) {
 
+    $("notebook-button").classList.remove("active");
+
     activeChapter = id;
 
     const chapter = curriculum.find(
@@ -161,6 +166,35 @@ function showChapter(id = null) {
 
     renderNavigation();
     renderCanvas();
+}
+
+
+
+function showStudyNotebook() {
+
+    if (!studyNotebook) return;
+
+    // Stop the exam workspace if it has been installed.
+    if (typeof closeExamWorkspace === "function") {
+        closeExamWorkspace();
+    }
+
+    activeChapter = null;
+
+    $("page-title").textContent = "Study Notebook";
+
+    $("dashboard-button").classList.remove("active");
+
+    $("exam-button").classList.remove("active");
+
+    navigation.querySelectorAll(".active")
+        .forEach(node => {
+            node.classList.remove("active");
+        });
+
+    $("notebook-button").classList.add("active");
+
+    studyNotebook.render();
 }
 
 
@@ -717,6 +751,12 @@ function renderCanvas() {
                 )
             );
 
+            node.dataset.topicId = topic.id;
+            node.classList.toggle(
+                "nb-bookmarked",
+                studyNotebook?.isBookmarked(topic.id) || false
+            );
+
             journey.append(node);
         });
 
@@ -815,6 +855,11 @@ function openLesson(topic) {
     renderQuestion();
     renderCanvas();
     dialog.showModal();
+
+    studyNotebook?.attachLesson(
+        topic,
+        content
+    );
 }
 
 /* -----------------------------
@@ -1133,6 +1178,11 @@ $("dashboard-button").addEventListener(
     () => showChapter()
 );
 
+$("notebook-button").addEventListener(
+    "click",
+    showStudyNotebook
+);
+
 $("exam-button").addEventListener(
     "click",
     () => showChapter("exam-preparation")
@@ -1143,7 +1193,23 @@ async function initialize() {
     loadProgress();
 
     try {
-        curriculum = await loadCurriculum();
+        curriculum = await loadCurriculum(); 
+
+        studyNotebook = createStudyNotebook({
+
+            container: canvas,
+
+            curriculum,
+
+            onOpenTopic(unit, topic) {
+
+                showChapter(unit.id);
+
+                if (topic) {
+                    openLesson(topic);
+                }
+            }
+        });
 
         showChapter();
 
