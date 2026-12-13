@@ -1,0 +1,439 @@
+
+/* ============================================
+   M.H. STAT — EXAM PREPARATION
+============================================ */
+
+:root {
+    --ex-panel: #25252d;
+    --ex-bg: #19191f;
+    --ex-border: #41414c;
+    --ex-text: #e7e7ec;
+    --ex-muted: #9898a7;
+    --ex-purple: #a18bd1;
+    --ex-red: #cf7272;
+    --ex-yellow: #d4ad68;
+    --ex-green: #68a987;
+    --ex-blue: #829fc9;
+}
+
+.ex-workspace {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 0 60px;
+    color: var(--ex-text);
+    line-height: 1.65;
+}
+
+.ex-workspace * {
+    box-sizing: border-box;
+}
+
+.ex-workspace h2,
+.ex-workspace h3,
+.ex-workspace h4,
+.ex-workspace p {
+    margin: 0;
+}
+
+.ex-workspace [hidden] {
+    display: none !important;
+}
+
+.ex-kicker {
+    color: var(--ex-purple);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ex-muted {
+    color: var(--ex-muted);
+    font-size: 13px;
+}
+
+.ex-heading {
+    font-size: 28px;
+    margin: 8px 0 !important;
+}
+
+.ex-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ex-spread {
+    justify-content: space-between;
+}
+
+.ex-card {
+    padding: 22px;
+    border: 1px solid var(--ex-border);
+    border-radius: 10px;
+    background: var(--ex-panel);
+    margin: 16px 0;
+}
+
+.ex-card > * + * {
+    margin-top: 14px;
+}
+
+.ex-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ex-stat {
+    background: var(--ex-panel);
+    border: 1px solid var(--ex-border);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.ex-stat-value {
+    color: var(--ex-purple);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.ex-stage {
+    border-left: 3px solid var(--stage-color);
+}
+
+.ex-stage-title {
+    font-size: 20px;
+}
+
+.ex-exam-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: var(--ex-bg);
+    border: 1px solid var(--ex-border);
+    border-radius: 8px;
+}
+
+.ex-exam-card .ex-button {
+    margin-top: auto;
+}
+
+.ex-button {
+    padding: 10px 14px;
+    border: 1px solid #66567f;
+    border-radius: 6px;
+    background: #342b46;
+    color: #c8b5ea;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ex-button:hover {
+    border-color: var(--ex-purple);
+    background: #403452;
+}
+
+.ex-button.secondary {
+    border-color: var(--ex-border);
+    background: #292931;
+    color: var(--ex-text);
+}
+
+.ex-button.primary {
+    color: #19191f;
+    background: var(--ex-purple);
+    border-color: var(--ex-purple);
+}
+
+.ex-button.danger {
+    background: #422d35;
+    color: #e4aaaa;
+    border-color: #70454f;
+}
+
+.ex-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.ex-button:focus-visible,
+.ex-option:focus-within {
+    outline: 2px solid var(--ex-purple);
+    outline-offset: 3px;
+}
+
+.ex-input,
+.ex-textarea,
+.ex-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--ex-border);
+    border-radius: 6px;
+    background: #1d1d24;
+    color: var(--ex-text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.ex-input:focus,
+.ex-textarea:focus,
+.ex-select:focus {
+    outline: 1px solid var(--ex-purple);
+}
+
+.ex-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.ex-label {
+    display: block;
+    color: var(--ex-muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.ex-prompt {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.ex-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    background: #1f1f26;
+    border: 1px solid var(--ex-border);
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 9px 0;
+}
+
+.ex-option input {
+    margin-top: 6px;
+    accent-color: var(--ex-purple);
+}
+
+.ex-option.selected {
+    border-color: var(--ex-purple);
+    background: #342b46;
+}
+
+.ex-progress {
+    height: 7px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #41414c;
+}
+
+.ex-progress-fill {
+    height: 100%;
+    background: var(--ex-purple);
+    border-radius: inherit;
+    transition: width .15s;
+}
+
+.ex-navigator {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(39px, 1fr));
+    gap: 7px;
+}
+
+.ex-number {
+    background: #25252d;
+    color: var(--ex-muted);
+    border: 1px solid var(--ex-border);
+    border-radius: 5px;
+    min-height: 38px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ex-number.answered {
+    background: #26372f;
+    border-color: #426450;
+    color: #9bc6af;
+}
+
+.ex-number.active {
+    border: 2px solid var(--ex-purple);
+    color: #d6c6f3;
+}
+
+.ex-number.flagged {
+    box-shadow: inset 0 -3px 0 var(--ex-yellow);
+}
+
+.ex-timer {
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 9px 15px;
+    border: 1px solid var(--ex-border);
+    border-radius: 7px;
+}
+
+.ex-timer.warning {
+    color: var(--ex-red);
+    border-color: var(--ex-red);
+}
+
+.ex-feedback {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #1e1e26;
+    border-left: 3px solid var(--ex-purple);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.ex-notice {
+    padding: 12px;
+    border: 1px solid #78613b;
+    border-radius: 6px;
+    background: #352e24;
+    color: #e0be88;
+    font-size: 13px;
+}
+
+.ex-red {
+    color: var(--ex-red);
+}
+
+.ex-yellow {
+    color: var(--ex-yellow);
+}
+
+.ex-green {
+    color: var(--ex-green);
+}
+
+.ex-neutral {
+    color: var(--ex-muted);
+}
+
+.ex-topic-row {
+    padding: 16px;
+    margin: 12px 0;
+    background: var(--ex-bg);
+    border: 1px solid var(--ex-border);
+    border-radius: 7px;
+}
+
+.ex-topic-row > * + * {
+    margin-top: 10px;
+}
+
+.ex-sketch-wrapper {
+    width: 100%;
+}
+
+.ex-sketch-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.ex-sketch-toolbar button {
+    padding: 6px 9px;
+    font-size: 11px;
+}
+
+.ex-sketch-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: #16161c;
+    background-image: radial-gradient(
+        #383840 0.7px,
+        transparent 0.7px
+    );
+    background-size: 16px 16px;
+    border: 1px solid var(--ex-border);
+    border-radius: 7px;
+    touch-action: none;
+}
+
+.ex-chart {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 15px auto;
+}
+
+.ex-rubric {
+    padding: 12px;
+    background: #202027;
+    border: 1px solid var(--ex-border);
+    border-radius: 7px;
+}
+
+.ex-rubric label {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.ex-rubric input {
+    accent-color: var(--ex-purple);
+    margin-top: 5px;
+}
+
+.ex-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ex-table th,
+.ex-table td {
+    padding: 11px;
+    border-bottom: 1px solid var(--ex-border);
+    text-align: left;
+}
+
+.ex-scroll {
+    overflow-x: auto;
+}
+
+.ex-divider {
+    border: none;
+    border-top: 1px solid var(--ex-border);
+    margin: 20px 0;
+}
+
+@media (max-width: 800px) {
+
+    .ex-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ex-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .ex-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ex-heading {
+        font-size: 23px;
+    }
+}

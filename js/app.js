@@ -11,6 +11,7 @@ let curriculum = [];
 let progress = {};
 
 let studyNotebook = null;
+let examWorkspace = null;
 
 let activeChapter = null;
 let activeTopic = null;
@@ -139,18 +140,13 @@ function renderNavigation() {
         activeChapter === null
     );
 
-    const exam = curriculum.find(
-        unit => unit.id === "exam-preparation"
-    );
-
-    $("exam-button").disabled = !exam;
-
-    $("exam-button").textContent = exam
-        ? "Exam Preparation"
-        : "Exam Preparation · Coming soon";
+    $("exam-button").disabled = false;
+    $("exam-button").textContent = "Exam Preparation";
 }
 
 function showChapter(id = null) {
+
+    closeExamWorkspace();
 
     $("notebook-button").classList.remove("active");
 
@@ -196,6 +192,77 @@ function showStudyNotebook() {
 
     studyNotebook.render();
 }
+
+
+function closeExamWorkspace() {
+
+    if (examWorkspace) {
+
+        examWorkspace.destroy();
+
+        examWorkspace = null;
+    }
+
+    $("exam-button").classList.remove("active");
+}
+
+
+async function showExamPreparation() {
+
+    closeExamWorkspace();
+
+    activeChapter = null;
+
+    $("page-title").textContent = "Exam Preparation";
+
+    $("dashboard-button").classList.remove("active");
+    $("notebook-button").classList.remove("active");
+
+    navigation.querySelectorAll(".active")
+        .forEach(node => {
+            node.classList.remove("active");
+        });
+
+    $("exam-button").classList.add("active");
+
+    canvas.replaceChildren(
+        element("p", "", "Loading Exam Preparation...")
+    );
+
+    try {
+
+        const { createExamWorkspace } =
+            await import("./exam.js");
+
+        examWorkspace = createExamWorkspace({
+
+            container: canvas,
+
+            curriculum,
+
+            onOpenTopic(unit, topic) {
+
+                closeExamWorkspace();
+
+                showChapter(unit.id);
+
+                if (topic) {
+                    openLesson(topic);
+                }
+            }
+        });
+
+    } catch (error) {
+
+        console.error("Exam Preparation error:", error);
+
+        canvas.replaceChildren(
+            element("h2", "", "Unable to load Exam Preparation"),
+            element("p", "", error.message)
+        );
+    }
+}
+
 
 
 /* -----------------------------
@@ -1183,9 +1250,10 @@ $("notebook-button").addEventListener(
     showStudyNotebook
 );
 
+
 $("exam-button").addEventListener(
     "click",
-    () => showChapter("exam-preparation")
+    showExamPreparation
 );
 
 async function initialize() {
