@@ -1,169 +1,417 @@
-/* M.H. STAT — CENTRAL EXAM REGISTRY */
+
+/* ==================================================
+   M.H. STAT
+   CENTRAL EXAM REGISTRY
+
+   Complete Examination Collection
+
+   Midterm 1:
+   - Practice 1: Foundation Check
+   - Practice 2: Applied Understanding
+   - Practice 3: Midterm 1 Simulation
+
+   Midterm 2:
+   - Practice 1: Inference Foundations
+   - Practice 2: Applied Statistical Inference
+   - Practice 3: Midterm 2 Simulation
+
+   Final:
+   - Practice 1: Comprehensive Foundations
+   - Practice 2: Applied Statistical Reasoning
+   - Practice 3: Final Exam Simulation
+================================================== */
+
+
+/* ==================================================
+   MIDTERM 1 IMPORTS
+================================================== */
 
 import {
     midtermOneExams as originalMidtermOneExams
 } from "../exams/midterm-01/practice-01.js";
 
+
 import {
     midtermOnePracticeTwo
 } from "../exams/midterm-01/practice-02.js";
+
 
 import {
     midtermOnePracticeThree
 } from "../exams/midterm-01/practice-03.js";
 
+
+/* ==================================================
+   MIDTERM 2 IMPORTS
+================================================== */
+
 import {
     midtermTwoPracticeOne
 } from "../exams/midterm-02/practice-01.js";
+
 
 import {
     midtermTwoPracticeTwo
 } from "../exams/midterm-02/practice-02.js";
 
-import * as practiceThreeModule
+
+import * as midtermTwoPracticeThreeModule
     from "../exams/midterm-02/practice-03-v2.js";
 
 
-/* MIDTERM 1 */
+/* ==================================================
+   FINAL EXAM IMPORTS
+================================================== */
+
+import * as finalPracticeOneModule
+    from "../exams/final/practice-01.js";
+
+
+import * as finalPracticeTwoModule
+    from "../exams/final/practice-02.js";
+
+
+import * as finalPracticeThreeModule
+    from "../exams/final/practice-03.js";
+
+
+/* ==================================================
+   RESOLVE MODULE EXPORTS
+================================================== */
+
+function resolveExamModule(
+    module,
+    namedExport,
+    description
+) {
+
+    const exam =
+        module[namedExport] ||
+        module.default;
+
+    if (!exam) {
+
+        throw new Error(
+
+            `Unable to locate the examination export ` +
+            `for ${description}. ` +
+            `Check that the source file is complete and saved.`
+        );
+    }
+
+    return exam;
+}
+
+
+/* ==================================================
+   MIDTERM 1 EXAMINATIONS
+================================================== */
 
 const midtermOnePracticeOne =
     originalMidtermOneExams.find(
+
         exam => exam.number === 1
     );
 
-const midtermOneExams = [
-    midtermOnePracticeOne,
-    midtermOnePracticeTwo,
-    midtermOnePracticeThree
-];
 
+if (!midtermOnePracticeOne) {
 
-/* MIDTERM 2 */
+    throw new Error(
 
-const midtermTwoPracticeThree =
-    practiceThreeModule.midtermTwoPracticeThree ||
-    practiceThreeModule.default;
-
-const midtermTwoExams = [
-    midtermTwoPracticeOne,
-    midtermTwoPracticeTwo
-];
-
-if (midtermTwoPracticeThree) {
-    midtermTwoExams.push(midtermTwoPracticeThree);
-} else {
-    console.error(
-        "Practice 3 could not be loaded.",
-        practiceThreeModule
+        "Midterm 1 Practice 1 could not be located."
     );
 }
 
 
-/* FINAL EXAM */
+const midtermOneExams = [
 
-const finalExams = [];
+    midtermOnePracticeOne,
+
+    midtermOnePracticeTwo,
+
+    midtermOnePracticeThree
+];
 
 
-/* EXAMINATION STAGES */
+/* ==================================================
+   MIDTERM 2 EXAMINATIONS
+================================================== */
+
+const midtermTwoPracticeThree = resolveExamModule(
+
+    midtermTwoPracticeThreeModule,
+
+    "midtermTwoPracticeThree",
+
+    "Midterm 2 Practice 3"
+);
+
+
+const midtermTwoExams = [
+
+    midtermTwoPracticeOne,
+
+    midtermTwoPracticeTwo,
+
+    midtermTwoPracticeThree
+];
+
+
+/* ==================================================
+   FINAL EXAMINATIONS
+================================================== */
+
+const finalPracticeOne = resolveExamModule(
+
+    finalPracticeOneModule,
+
+    "finalPracticeOne",
+
+    "Final Exam Practice 1"
+);
+
+
+const finalPracticeTwo = resolveExamModule(
+
+    finalPracticeTwoModule,
+
+    "finalPracticeTwo",
+
+    "Final Exam Practice 2"
+);
+
+
+const finalPracticeThree = resolveExamModule(
+
+    finalPracticeThreeModule,
+
+    "finalPracticeThree",
+
+    "Final Exam Practice 3"
+);
+
+
+const finalExams = [
+
+    finalPracticeOne,
+
+    finalPracticeTwo,
+
+    finalPracticeThree
+];
+
+
+/* ==================================================
+   EXAMINATION STAGES
+================================================== */
 
 export const examStages = [
+
     {
+
         id: "midterm-01",
+
         title: "Midterm 1 Preparation",
+
         description:
-            "Develop foundational statistical knowledge, apply statistical reasoning, and complete a timed examination simulation.",
+            "Develop foundational statistical knowledge, interpret graphical displays, evaluate statistical study design, understand sampling and uncertainty, and prepare for a timed examination simulation.",
+
         exams: midtermOneExams
     },
+
     {
+
         id: "midterm-02",
+
         title: "Midterm 2 Preparation",
+
         description:
-            "Review hypothesis testing, proportions, means, chi-square procedures, ANOVA, and statistical assumptions.",
+            "Develop statistical inference skills through hypothesis testing, proportions, means, chi-square procedures, ANOVA, procedural corrections, and test-statistic distribution sketches.",
+
         exams: midtermTwoExams
     },
+
     {
+
         id: "final",
+
         title: "Final Exam Preparation",
+
         description:
-            "Complete comprehensive assessments covering statistical inference, linear regression, logistic regression, and interaction terms.",
+            "Prepare for the cumulative STAT 311 final through targeted review of both midterms, linear and logistic regression, confidence and prediction intervals, coefficient interpretation, interaction terms, and comprehensive statistical reasoning.",
+
         exams: finalExams
     }
 ];
 
 
-export const practiceExams =
-    examStages.flatMap(stage => stage.exams);
+/* ==================================================
+   COMPLETE EXAMINATION COLLECTION
+================================================== */
 
+export const practiceExams = examStages.flatMap(
+
+    stage => stage.exams
+);
+
+
+/* ==================================================
+   FIND AN EXAMINATION BY ID
+================================================== */
 
 export function getExam(id) {
+
     return practiceExams.find(
+
         exam => exam.id === id
+
     ) || null;
 }
 
 
-/* EXAMINATION VALIDATION */
+/* ==================================================
+   EXAMINATION BANK VALIDATION
+================================================== */
 
 export function validateExamBank() {
 
     const examIds = new Set();
+
     const questionIds = new Set();
 
-    const validTypes = new Set([
+    const validQuestionTypes = new Set([
+
         "tf",
+
         "choice",
+
         "number",
+
         "written",
+
         "sketch",
+
         "procedure"
     ]);
 
+
+    /* ==============================================
+       VALIDATE EXAMINATION STAGES
+    ============================================== */
+
     for (const stage of examStages) {
+
+        if (!Array.isArray(stage.exams)) {
+
+            throw new Error(
+
+                `Invalid examination collection: ${stage.id}`
+            );
+        }
+
+        if (stage.exams.length !== 3) {
+
+            throw new Error(
+
+                `Stage ${stage.id} must contain three examinations. ` +
+                `Found ${stage.exams.length}.`
+            );
+        }
 
         const examNumbers = new Set();
 
+
+        /* ==========================================
+           VALIDATE EXAMINATIONS
+        ========================================== */
+
         for (const exam of stage.exams) {
 
-            if (!exam || !exam.id) {
-                throw new Error("Missing examination ID.");
-            }
 
-            if (examIds.has(exam.id)) {
+            /* --------------------------------------
+               Identity
+            -------------------------------------- */
+
+            if (!exam || !exam.id) {
+
                 throw new Error(
-                    `Duplicate exam ID: ${exam.id}`
+
+                    `Missing examination ID in ${stage.id}.`
                 );
             }
+
+
+            if (examIds.has(exam.id)) {
+
+                throw new Error(
+
+                    `Duplicate examination ID: ${exam.id}`
+                );
+            }
+
 
             examIds.add(exam.id);
 
+
             if (exam.stage !== stage.id) {
+
                 throw new Error(
-                    `Incorrect stage: ${exam.id}`
+
+                    `Incorrect examination stage: ${exam.id}`
                 );
             }
+
 
             if (![1, 2, 3].includes(exam.number)) {
+
                 throw new Error(
-                    `Invalid exam number: ${exam.id}`
+
+                    `Invalid examination number: ${exam.id}`
                 );
             }
+
 
             if (examNumbers.has(exam.number)) {
+
                 throw new Error(
-                    `Duplicate practice number: ${exam.id}`
+
+                    `Duplicate examination number in ${stage.id}: ` +
+                    `${exam.number}`
                 );
             }
 
+
             examNumbers.add(exam.number);
+
+
+            if (
+                typeof exam.title !== "string" ||
+                !exam.title.trim()
+            ) {
+
+                throw new Error(
+
+                    `Missing examination title: ${exam.id}`
+                );
+            }
+
+
+            /* --------------------------------------
+               Time limit
+            -------------------------------------- */
 
             if (
                 exam.number !== 3 &&
                 exam.durationMinutes !== null
             ) {
+
                 throw new Error(
-                    `Practice must be untimed: ${exam.id}`
+
+                    `Practice ${exam.number} must be untimed: ` +
+                    `${exam.id}`
                 );
             }
+
 
             if (
                 exam.number === 3 &&
@@ -172,208 +420,374 @@ export function validateExamBank() {
                     exam.durationMinutes <= 0
                 )
             ) {
+
                 throw new Error(
-                    `Invalid examination timer: ${exam.id}`
+
+                    `Invalid examination time limit: ${exam.id}`
                 );
             }
+
+
+            /* --------------------------------------
+               Question collection
+            -------------------------------------- */
 
             if (
                 !Array.isArray(exam.questions) ||
                 exam.questions.length === 0
             ) {
+
                 throw new Error(
-                    `Missing questions: ${exam.id}`
+
+                    `No questions found in ${exam.id}`
                 );
             }
 
+
             let totalPoints = 0;
 
-            for (const q of exam.questions) {
 
-                if (!q.id || questionIds.has(q.id)) {
+            /* ======================================
+               VALIDATE INDIVIDUAL QUESTIONS
+            ====================================== */
+
+            for (const question of exam.questions) {
+
+
+                /* ----------------------------------
+                   Question identity
+                ---------------------------------- */
+
+                if (!question.id) {
+
                     throw new Error(
-                        `Invalid or duplicate question ID: ${q.id}`
+
+                        `A question in ${exam.id} is missing an ID.`
                     );
                 }
 
-                questionIds.add(q.id);
+
+                if (questionIds.has(question.id)) {
+
+                    throw new Error(
+
+                        `Duplicate question ID: ${question.id}`
+                    );
+                }
+
+
+                questionIds.add(question.id);
+
+
+                /* ----------------------------------
+                   Required properties
+                ---------------------------------- */
+
+                if (!question.topicId) {
+
+                    throw new Error(
+
+                        `Missing topic ID: ${question.id}`
+                    );
+                }
+
+
+                if (!question.section) {
+
+                    throw new Error(
+
+                        `Missing question section: ${question.id}`
+                    );
+                }
+
 
                 if (
-                    !q.topicId ||
-                    !q.section ||
-                    typeof q.prompt !== "string" ||
-                    !q.prompt.trim()
+                    typeof question.prompt !== "string" ||
+                    !question.prompt.trim()
                 ) {
+
                     throw new Error(
-                        `Missing question properties: ${q.id}`
+
+                        `Missing question prompt: ${question.id}`
                     );
                 }
 
-                if (!validTypes.has(q.type)) {
-                    throw new Error(
-                        `Unsupported question type: ${q.type}`
-                    );
-                }
 
                 if (
-                    !Number.isFinite(q.points) ||
-                    q.points <= 0
+                    !validQuestionTypes.has(question.type)
                 ) {
+
                     throw new Error(
-                        `Invalid question points: ${q.id}`
+
+                        `Unsupported question type: ${question.type}`
                     );
                 }
 
-                totalPoints += q.points;
 
+                if (
+                    !Number.isFinite(question.points) ||
+                    question.points <= 0
+                ) {
 
-                /* TRUE / FALSE */
+                    throw new Error(
 
-                if (q.type === "tf") {
-
-                    if (typeof q.answer !== "boolean") {
-                        throw new Error(
-                            `Invalid true/false answer: ${q.id}`
-                        );
-                    }
-
-                    if (q.points !== (q.answer ? 1 : 2)) {
-                        throw new Error(
-                            `Incorrect true/false scoring: ${q.id}`
-                        );
-                    }
+                        `Invalid question points: ${question.id}`
+                    );
                 }
 
 
-                /* MULTIPLE CHOICE */
+                totalPoints += question.points;
 
-                if (q.type === "choice") {
+
+                /* ==================================
+                   TRUE / FALSE QUESTIONS
+                ================================== */
+
+                if (question.type === "tf") {
 
                     if (
-                        !Array.isArray(q.options) ||
-                        q.options.length === 0 ||
-                        !Number.isInteger(q.answer) ||
-                        q.answer < 0 ||
-                        q.answer >= q.options.length
+                        typeof question.answer !== "boolean"
                     ) {
+
                         throw new Error(
-                            `Invalid multiple-choice question: ${q.id}`
+
+                            `Invalid true/false answer: ${question.id}`
+                        );
+                    }
+
+
+                    const expectedPoints =
+                        question.answer ? 1 : 2;
+
+
+                    if (
+                        question.points !== expectedPoints
+                    ) {
+
+                        throw new Error(
+
+                            `Incorrect true/false scoring: ${question.id}`
                         );
                     }
                 }
 
 
-                /* NUMERICAL QUESTIONS */
+                /* ==================================
+                   MULTIPLE-CHOICE QUESTIONS
+                ================================== */
 
-                if (q.type === "number") {
+                if (question.type === "choice") {
 
-                    if (!Number.isFinite(q.answer)) {
+                    if (
+                        !Array.isArray(question.options) ||
+                        question.options.length === 0
+                    ) {
+
                         throw new Error(
-                            `Invalid numerical answer: ${q.id}`
+
+                            `Missing answer options: ${question.id}`
                         );
                     }
 
+
                     if (
-                        q.tolerance !== undefined &&
+                        !Number.isInteger(question.answer) ||
+                        question.answer < 0 ||
+                        question.answer >= question.options.length
+                    ) {
+
+                        throw new Error(
+
+                            `Invalid answer index: ${question.id}`
+                        );
+                    }
+                }
+
+
+                /* ==================================
+                   NUMERICAL QUESTIONS
+                ================================== */
+
+                if (question.type === "number") {
+
+                    if (
+                        !Number.isFinite(question.answer)
+                    ) {
+
+                        throw new Error(
+
+                            `Invalid numerical answer: ${question.id}`
+                        );
+                    }
+
+
+                    if (
+                        question.tolerance !== undefined &&
                         (
-                            !Number.isFinite(q.tolerance) ||
-                            q.tolerance < 0
+                            !Number.isFinite(question.tolerance) ||
+                            question.tolerance < 0
                         )
                     ) {
+
                         throw new Error(
-                            `Invalid tolerance: ${q.id}`
+
+                            `Invalid numerical tolerance: ${question.id}`
                         );
                     }
                 }
 
 
-                /* WRITTEN AND SKETCH QUESTIONS */
+                /* ==================================
+                   WRITTEN AND SKETCH QUESTIONS
+                ================================== */
 
                 if (
-                    q.type === "written" ||
-                    q.type === "sketch"
+                    question.type === "written" ||
+                    question.type === "sketch"
                 ) {
 
                     if (
-                        !Array.isArray(q.rubric) ||
-                        q.rubric.length === 0
+                        !Array.isArray(question.rubric) ||
+                        question.rubric.length === 0
                     ) {
+
                         throw new Error(
-                            `Missing rubric: ${q.id}`
+
+                            `Missing grading rubric: ${question.id}`
                         );
                     }
 
-                    for (const criterion of q.rubric) {
+
+                    for (const criterion of question.rubric) {
 
                         if (
-                            !criterion.label ||
+                            typeof criterion.label !== "string" ||
+                            !criterion.label.trim() ||
                             !Number.isFinite(criterion.points) ||
                             criterion.points <= 0
                         ) {
+
                             throw new Error(
-                                `Invalid rubric criterion: ${q.id}`
+
+                                `Invalid rubric criterion: ${question.id}`
                             );
                         }
                     }
 
-                    const rubricPoints = q.rubric.reduce(
-                        (sum, item) => sum + item.points,
-                        0
-                    );
 
-                    if (rubricPoints !== q.points) {
+                    const rubricTotal =
+                        question.rubric.reduce(
+
+                            (sum, criterion) =>
+                                sum + criterion.points,
+
+                            0
+                        );
+
+
+                    if (rubricTotal !== question.points) {
+
                         throw new Error(
-                            `Rubric scoring mismatch: ${q.id}`
+
+                            `Rubric mismatch: ${question.id}. ` +
+                            `Expected ${question.points}, ` +
+                            `found ${rubricTotal}.`
                         );
                     }
                 }
 
 
-                /* PROCEDURAL CORRECTION QUESTIONS */
+                /* ==================================
+                   PROCEDURAL CORRECTION QUESTIONS
+                ================================== */
 
-                if (q.type === "procedure") {
+                if (question.type === "procedure") {
 
                     if (
-                        !Array.isArray(q.statements) ||
-                        q.statements.length === 0
+                        !Array.isArray(question.statements) ||
+                        question.statements.length === 0
                     ) {
+
                         throw new Error(
-                            `Missing procedure statements: ${q.id}`
+
+                            `Missing procedure statements: ${question.id}`
                         );
                     }
 
-                    for (const statement of q.statements) {
+
+                    for (
+                        const statement of question.statements
+                    ) {
 
                         if (
                             typeof statement.text !== "string" ||
                             typeof statement.error !== "boolean" ||
                             typeof statement.correction !== "string"
                         ) {
+
                             throw new Error(
-                                `Invalid procedure statement: ${q.id}`
+
+                                `Invalid procedure statement: ${question.id}`
                             );
                         }
                     }
 
-                    const errorCount = q.statements.filter(
-                        statement => statement.error
-                    ).length;
 
-                    if (q.points !== errorCount * 3) {
+                    const errorCount =
+                        question.statements.filter(
+
+                            statement => statement.error
+
+                        ).length;
+
+
+                    if (
+                        question.points !== errorCount * 3
+                    ) {
+
                         throw new Error(
-                            `Procedure scoring mismatch: ${q.id}`
+
+                            `Procedure scoring mismatch: ${question.id}`
                         );
                     }
                 }
             }
 
+
+            /* ======================================
+               VALIDATE EXAMINATION TOTAL
+            ====================================== */
+
             if (totalPoints !== 100) {
+
                 throw new Error(
-                    `${exam.title} must contain 100 points. Found ${totalPoints}.`
+
+                    `Examination "${exam.title}" must contain ` +
+                    `exactly 100 points. Found ${totalPoints}.`
                 );
             }
         }
     }
 
+
+    /* ==============================================
+       VALIDATE COMPLETE COLLECTION
+    ============================================== */
+
+    if (practiceExams.length !== 9) {
+
+        throw new Error(
+
+            `The complete examination bank must contain ` +
+            `nine examinations. Found ${practiceExams.length}.`
+        );
+    }
+
+
     return true;
 }
+
+
+/* ==================================================
+   END OF CENTRAL EXAM REGISTRY
+================================================== */
